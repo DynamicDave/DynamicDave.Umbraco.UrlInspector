@@ -7,8 +7,8 @@ export type ClientOptions = {
 export type RedirectEntry = {
     statusCode: number;
     from: string;
-    to?: string | null;
-    culture?: string | null;
+    to?: null | string;
+    culture?: null | string;
 };
 
 export type TestUrlRequest = {
@@ -17,23 +17,23 @@ export type TestUrlRequest = {
 
 export type TestUrlResponse = {
     allowed: boolean;
-    statusCode?: number | null;
-    location?: string | null;
-    message?: string | null;
+    statusCode?: null | number;
+    location?: null | string;
+    message?: null | string;
 };
 
 export type UrlEntry = {
-    culture?: string | null;
-    url?: string | null;
+    culture?: null | string;
+    url?: null | string;
     status: string;
-    message?: string | null;
+    message?: null | string;
 };
 
 export type UrlInspectorResponse = {
     urls: Array<UrlEntry>;
     incomingRedirects: Array<RedirectEntry>;
-    outgoingRedirect?: RedirectEntry | null;
-    canonical?: string | null;
+    outgoingRedirect?: null | RedirectEntry;
+    canonical?: null | string;
 };
 
 export type GetUrlInspectorData = {
@@ -51,6 +51,10 @@ export type GetUrlInspectorErrors = {
      */
     401: unknown;
     /**
+     * Forbidden
+     */
+    403: unknown;
+    /**
      * Not Found
      */
     404: unknown;
@@ -66,7 +70,7 @@ export type GetUrlInspectorResponses = {
 export type GetUrlInspectorResponse = GetUrlInspectorResponses[keyof GetUrlInspectorResponses];
 
 export type TestUrlData = {
-    body?: TestUrlRequest;
+    body: TestUrlRequest;
     path?: never;
     query: {
         documentKey: string;
@@ -83,6 +87,10 @@ export type TestUrlErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * Forbidden
+     */
+    403: unknown;
     /**
      * Not Found
      */
