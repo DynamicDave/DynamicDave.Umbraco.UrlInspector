@@ -6,7 +6,14 @@ Adds a URLs & Redirects view to document workspaces: all URLs per culture, incom
 
     dotnet add package DynamicDave.Umbraco.UrlInspector
 
-Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions, one package line per Umbraco major:
+
+| Umbraco | .NET | Package version | Tested |
+| --- | --- | --- | --- |
+| 19 | net11.0 | 19.x | 19.0.0 |
+| 17 and 18 | net10.0 | 18.0.x | 17.0.0 and 18.2.1 |
+
+The backoffice UI is available in English, Dutch, German, French and Danish.
 
 ## Configuration
 
